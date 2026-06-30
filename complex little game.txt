@@ -1,0 +1,565 @@
+/* https://www.onlinegdb.com/B1oTXc5-8 */
+
+
+
+
+#include <iostream>
+#include <unistd.h>  //  add player 2
+#include <stdlib.h>  //  add monsters to the game
+#include <iomanip>
+#include <cmath>
+using namespace std;
+int main(){
+    start:
+    long long x=15,y=71,px=1,py=1,px2=1,py2=1,xholder,pause=0,lvl=0;
+    string go,Sgo,pausemenu="menu",player="+",top="-",right="|",bottom="-",left="|",bombnormal="o",bombexploding="X",block="#";
+    
+    // settings
+    
+    settings:
+    system("clear");
+    cout<<endl
+    cout<<"|---------------[creating new world]---------------|"<<endl;
+    cout<<"|     (Choose a letter to change its settings)     |"<<endl;
+    cout<<"|                                                  |"<<endl;
+    cout<<"|   [x]  to change x level                  ("<<x          <<")   |"<<endl;
+    cout<<"|   [y]  to change y level                  ("<<y          <<")";
+    if(y/10==0){cout<<"    |"<<endl;}
+    else if(y/100==0){cout<<"   |"<<endl;}
+    else if(y/1000==0){cout<<"  |"<<endl;}
+    cout<<"|   [p]  to change how you look             ("<<player    <<")    |"<<endl;
+    cout<<"|   [t]  to change top layer                ("<<top       <<")    |"<<endl;
+    cout<<"|   [r]  to change right layer              ("<<right     <<")    |"<<endl;
+    cout<<"|   [b]  to change bottom layer             ("<<bottom    <<")    |"<<endl;
+    cout<<"|   [l]  to change left layer               ("<<left      <<")    |"<<endl;
+    cout<<"|   [o]  to change normal bomb midair       ("<<bombnormal<<")    |"<<endl;
+    cout<<"|   [d]  to change bomb while exploding     ("<<bombexploding<<")    |"<<endl;
+    cout<<"|   [v]  to change how blocks look          ("<<block     <<")    |"<<endl;
+    cout<<"|                                                  |"<<endl;
+    cout<<"|        are these sittings okey?  [yes/no]        |"<<endl;
+    cout<<"|                                                  |"<<endl;
+    cout<<"|--------------------------------------------------|"<<endl;
+    cout<<"|                       <   >                      |"<<endl<<"\033[F";
+    cout<<"|                       <";
+    cin>>Sgo;
+    
+    if(Sgo=="x"){
+        system("clear");
+        cout<<"|-------------------[changing x]-------------------|"<<endl;
+        cout<<"|               choose the new hight               |"<<endl;
+        cout<<"|                (with a max of 15)                |"<<endl;
+        cout<<"|--------------------------------------------------|"<<endl;
+        cout<<"|                       <   >                      |"<<endl<<"\033[F";
+        cout<<"|                       <";
+        cin>>x;
+        goto settings;
+    }
+    else if(Sgo=="y"){
+        system("clear");
+        cout<<"|-------------------[changing y]-------------------|"<<endl;
+        cout<<"|              choose the  new whidth              |"<<endl;
+        cout<<"|                (with a max of 151)               |"<<endl;
+        cout<<"|--------------------------------------------------|"<<endl;
+        cout<<"|                       <   >                      |"<<endl<<"\033[F";
+        cout<<"|                       <";
+        cin>>y;
+        goto settings;
+    }
+    else if(Sgo=="p"){
+        system("clear");
+        cout<<"|-----------------[changing player]----------------|"<<endl;
+        cout<<"|                choose how  you look              |"<<endl;
+        cout<<"|                (only one charecter)              |"<<endl;
+        cout<<"|--------------------------------------------------|"<<endl;
+        cout<<"|                       <   >                      |"<<endl<<"\033[F";
+        cout<<"|                       <";
+        cin>>player;
+        goto settings;
+    }
+    else if(Sgo=="t"){
+        system("clear");
+        cout<<"|---------------[changing top layer]---------------|"<<endl;
+        cout<<"|                choose a new skin                 |"<<endl;
+        cout<<"|               (only one charecter)               |"<<endl;
+        cout<<"|--------------------------------------------------|"<<endl;
+        cout<<"|                       <   >                      |"<<endl<<"\033[F";
+        cout<<"|                       <";
+        cin>>top;
+        goto settings;
+    }
+    else if(Sgo=="r"){
+        system("clear");
+        cout<<"|--------------[changing right layer]--------------|"<<endl;
+        cout<<"|                choose a new skin                 |"<<endl;
+        cout<<"|               (only one charecter)               |"<<endl;
+        cout<<"|--------------------------------------------------|"<<endl;
+        cout<<"|                       <   >                      |"<<endl<<"\033[F";
+        cout<<"|                       <";
+        cin>>right;
+        goto settings;
+    }
+    else if(Sgo=="b"){
+        system("clear");
+        cout<<"|--------------[changing bottom layer]-------------|"<<endl;
+        cout<<"|                choose a new skin                 |"<<endl;
+        cout<<"|               (only one charecter)               |"<<endl;
+        cout<<"|--------------------------------------------------|"<<endl;
+        cout<<"|                       <   >                      |"<<endl<<"\033[F";
+        cout<<"|                       <";
+        cin>>bottom;
+        goto settings;
+    }
+    else if(Sgo=="l"){
+        system("clear");
+        cout<<"|---------------[changing left layer]--------------|"<<endl;
+        cout<<"|                 choose a new skin                |"<<endl;
+        cout<<"|                (only one charecter)              |"<<endl;
+        cout<<"|--------------------------------------------------|"<<endl;
+        cout<<"|                       <   >                      |"<<endl<<"\033[F";
+        cout<<"|                       <";
+        cin>>left;
+        goto settings;
+    }
+    else if(Sgo=="o"){
+        system("clear");
+        cout<<"|---------------[changing bomb midair]-------------|"<<endl;
+        cout<<"|                 choose a new skin                |"<<endl;
+        cout<<"|                (only one charecter)              |"<<endl;
+        cout<<"|--------------------------------------------------|"<<endl;
+        cout<<"|                       <   >                      |"<<endl<<"\033[F";
+        cout<<"|                       <";
+        cin>>bombnormal;
+        goto settings;
+    }
+    else if(Sgo=="d"){
+        system("clear");
+        cout<<"|--------------[changing bomb expoding]------------|"<<endl;
+        cout<<"|                 choose a new skin                |"<<endl;
+        cout<<"|                (only one charecter)              |"<<endl;
+        cout<<"|--------------------------------------------------|"<<endl;
+        cout<<"|                       <   >                      |"<<endl<<"\033[F";
+        cout<<"|                       <";
+        cin>>bombexploding;
+        goto settings;
+    }
+    else if(Sgo=="v"){
+        system("clear");
+        cout<<"|--------------[changing block shape]--------------|"<<endl;
+        cout<<"|              choose the  new blocks              |"<<endl;
+        cout<<"|                (only one charecter)              |"<<endl;
+        cout<<"|--------------------------------------------------|"<<endl;
+        cout<<"|                       <   >                      |"<<endl<<"\033[F";
+        cout<<"|                       <";
+        cin>>block;
+        goto settings;
+    }
+    else if(Sgo=="no"){goto settings;}
+    else if(Sgo=="yes"){}
+    else{goto settings;
+    cout<<endl<<"I didn't understand"<<"\033[F"<<"|                       <";}
+    
+    xholder=x;
+    long long graph[x][y],blocks[x][y],bombz[x][y];
+    px=x/2+ 1;
+    if(y%2==0){py=y/2+ 1;}
+    else{py=y/2;}
+    px2=px- 1;
+    py2=py- 8;
+    for(long long i=0;i<x;i++){
+        for(long long j=0;j<y;j++){
+            bombz[i][j]=0;
+        }
+    }
+    
+    // frame handler
+    nextframe:
+    system("clear");
+    
+    //pause menu   -------
+    while(pause==1){
+        system("clear");
+        if(pausemenu=="menu"){
+            cout<<endl;
+            cout<<"|----------------------------------------|"<<endl;
+            cout<<"|                                        |"<<endl;
+            cout<<"|              {game paused}             |"<<endl;
+            cout<<"|                                        |"<<endl;
+            cout<<"|                                        |"<<endl;
+            cout<<"|  [continue (p)]        [  help (h)  ]  |"<<endl;
+            cout<<"|  [ credits (c)]        [sittings (s)]  |"<<endl;
+            cout<<"|  [ restart (r)]        [exit game(t)]  |"<<endl;
+            cout<<"|                                        |"<<endl;
+            cout<<"|----------------------------------------|"<<endl;
+            cout<<"|                   < >                  |"<<endl<<"\033[F";
+            cout<<"|                   <";
+        }
+        if(pausemenu=="help"){
+            cout<<endl;
+            cout<<"|----------------------------------------|"<<endl;
+            cout<<"|                                        |"<<endl;
+            cout<<"|               {game help}              |"<<endl;
+            cout<<"|                                        |"<<endl;
+            cout<<"|  >     <w,a,s,d> to move player1       |"<<endl;
+            cout<<"|  >     <i,j,k,l> to move player2       |"<<endl;
+            cout<<"|  >    double use a key to sprint       |"<<endl;
+            cout<<"|  >  you can use two keys at a time     |"<<endl;
+            cout<<"|  ------------------------------------  |"<<endl;
+            cout<<"|  >   <q + move key> to throw bomb      |"<<endl;
+            cout<<"|  >    a bomb can destroy blocks        |"<<endl;
+            cout<<"|  ------------------------------------  |"<<endl;
+            cout<<"|  >    <[,]> to place/remove blocks     |"<<endl;
+            cout<<"|  >  add a move key to set directions   |"<<endl;
+            cout<<"|  >       <p> to pause/unpause          |"<<endl;
+            cout<<"|                                        |"<<endl;
+            cout<<"|                                        |"<<endl;
+            cout<<"|  [continue (p)]        [  help (h)  ]  |"<<endl;
+            cout<<"|  [ credits (c)]        [sittings (s)]  |"<<endl;
+            cout<<"|  [ restart (r)]        [exit game(t)]  |"<<endl;
+            cout<<"|               [back (b)]               |"<<endl;
+            cout<<"|----------------------------------------|"<<endl;
+            cout<<"|                   < >                  |"<<endl<<"\033[F";
+            cout<<"|                   <";
+        }
+        if(pausemenu=="credits"){
+            cout<<endl;
+            cout<<"|----------------------------------------|"<<endl;
+            cout<<"|                                        |"<<endl;
+            cout<<"|             {game credits}             |"<<endl;
+            cout<<"|                                        |"<<endl;
+            cout<<"|     clickednebula3#4710    (discord)   |"<<endl;
+            cout<<"|            -Abdullah Anas Alsalman     |"<<endl;
+            cout<<"|                                        |"<<endl;
+            cout<<"|  [continue (p)]        [  help (h)  ]  |"<<endl;
+            cout<<"|  [ credits (c)]        [sittings (s)]  |"<<endl;
+            cout<<"|  [ restart (r)]        [exit game(t)]  |"<<endl;
+            cout<<"|               [back (b)]               |"<<endl;
+            cout<<"|----------------------------------------|"<<endl;
+            cout<<"|                   < >                  |"<<endl<<"\033[F";
+            cout<<"|                   <";
+        }
+        cin>>go;
+        if(go=="p"){pause=0;}
+        if(go=="b"){pausemenu="menu";}
+        if(go=="h"){pausemenu="help";}
+        if(go=="c"){pausemenu="credits";}
+        if(go=="t"){goto exited;}
+        if(go=="r"){goto start;}
+        if(go=="s"){goto settings;}
+    }
+    //pause menu   -------
+    
+    // terrain
+    cout<<endl<<left;
+    for(long long i=1;i<=y;i++){cout<<top;}
+    cout<<right;
+    while(x>0){
+        cout<<endl<<left;
+        for(long long i=1;i<=y;i++){
+            //------------------------(terrain editor)------------------------
+            if(px==x&&py==i){
+                if(bombz[px][py]!=0){goto deathbomb;}
+                cout<<player;
+                continue;
+            }
+            else if(px2==x&&py2==i){
+                if(bombz[px2][py2]!=0){cout<<" p2 died. ";}
+                cout<<"f";
+                continue;
+            }
+            else if(bombz[x][i]!=0){
+                if(blocks[x][i]==1){blocks[x][i]=0;
+                    bombz[x][i]=0;
+                    cout<<bombexploding;
+                    continue;
+                }
+                cout<<bombnormal;
+                if(bombz[x][i]==1){
+                    bombz[x][i]=0;
+                    bombz[x+ 1][i]=1;
+                }
+                if(bombz[x][i]==2){
+                    bombz[x][i]=0;
+                    bombz[x][i+ 2]=2;
+                }
+                if(bombz[x][i]==3){
+                    bombz[x][i]=0;
+                    bombz[x- 1][i]=3;
+                }
+                if(bombz[x][i]==4){
+                    bombz[x][i]=0;
+                    bombz[x][i- 2]=4;
+                }
+                continue;
+            }
+            else if(blocks[x][i]==1){
+                cout<<block;
+                continue;
+            }
+            //------------------------(terrain editor)------------------------
+            cout<<" ";
+        }
+        cout<<right;
+        x--;
+    }   
+    x=xholder;
+    cout<<endl<<left;
+    for(long long i=1;i<=y;i++){cout<<bottom;}
+    cout<<right<<endl;
+    
+    // options
+    
+    cout<<"move around with (w,a,s,d/i,j,k,l) keys"<<endl<<"place and remove blocks with ([,]+move key) keys"<<endl<<"throw a bomb with(q + move key)"<<endl<<"pause with (p)"<<endl;
+    cout<<"What should i do?  <__________>"<<endl<<"(click enter afterwards)"<<"\033[F"<<"What should i do?  <";
+    cin>>go;
+    
+    // functions (directions)
+    
+    //------------------------  {normal}
+    if(go=="up"   ||go=="w"){px++;    }
+    if(go=="down" ||go=="s"){px--;    }
+    if(go=="left" ||go=="a"){py=py- 2;}
+    if(go=="right"||go=="d"){py=py+ 2;}
+    //------------------------  {sprinting}
+    if(go=="ww"   ||go=="www"){px=px+ 2;}
+    if(go=="ss"   ||go=="sss"){px=px- 2;}
+    if(go=="aa"   ||go=="aaa"){py=py- 4;}
+    if(go=="dd"   ||go=="ddd"){py=py+ 4;}
+    //------------------------  {corner moves}
+    if(go=="wa"   ||go=="aw" ){px++;
+        py=py- 2;}
+    if(go=="wd"   ||go=="dw" ){px++;
+        py=py+ 2;}
+    if(go=="sa"   ||go=="as" ){px--;
+        py=py- 2;}
+    if(go=="sd"   ||go=="ds" ){px--;
+        py=py+ 2;}
+    //------------------------  {player 2 normal}
+    if(go=="i"){px2++;}
+    if(go=="l"){py2=py2+ 2;}
+    if(go=="k"){px2--;}
+    if(go=="j"){py2=py2- 2;}
+    //------------------------  {player 2 sprinting}
+    if(go=="ii"   ||go=="iii"){px2=px2+ 2;}
+    if(go=="kk"   ||go=="kkk"){px2=px2- 2;}
+    if(go=="jj"   ||go=="jjj"){py2=py2- 4;}
+    if(go=="ll"   ||go=="lll"){py2=py2+ 4;}
+    //------------------------  {player 2 corner moves}
+    if(go=="ij"   ||go=="ji" ){px2++;
+        py2=py2- 2;}
+    if(go=="il"   ||go=="li" ){px2++;
+        py2=py2+ 2;}
+    if(go=="kj"   ||go=="jk" ){px2--;
+        py2=py2- 2;}
+    if(go=="kl"   ||go=="lk" ){px2--;
+        py2=py2+ 2;}
+    
+    // functions (blocks)
+    
+    //------------------------(place)------------------------//
+    if(go=="place"||go=="["||go=="[["){blocks[px][py]=1;
+        cout<<"block placed!";}
+    if(go=="[d"||go=="[dd"||go=="[[d")  {blocks[px][py+ 2]=1;
+        cout<<"block placed!";}
+    if(go=="[ds"||go=="[sd"          )   {blocks[px- 1][py+ 2]=1;
+        cout<<"block placed!";}
+    if(go=="[s"||go=="[ss"||go=="[[s")  {blocks[px- 1][py]=1;
+        cout<<"block placed!";}
+    if(go=="[sa"||go=="[as"          )   {blocks[px- 1][py- 2]=1;
+        cout<<"block placed!";}
+    if(go=="[a"||go=="[aa"||go=="[[a")  {blocks[px][py- 2]=1;
+        cout<<"block placed!";}
+    if(go=="[aw"||go=="[wa"          )   {blocks[px+ 1][py- 2]=1;
+        cout<<"block placed!";}
+    if(go=="[w"||go=="[ww"||go=="[[w")  {blocks[px+ 1][py]=1;
+        cout<<"block placed!";}
+    if(go=="[wd"||go=="[dw"          )   {blocks[px+ 1][py+ 2]=1;
+        cout<<"block placed!";}
+    //------------------------(place)------------------------//
+    //--------------------(player2 place)--------------------//
+    if(go=="place2"||go=="[2"||go=="[[2"){blocks[px2][py2]=1;
+        cout<<"block placed!";}
+    if(go=="[l"||go=="[ll"||go=="[[l" )  {blocks[px2][py2+ 2]=1;
+        cout<<"block placed!";}
+    if(go=="[lk"||go=="[kl"           )   {blocks[px2- 1][py2+ 2]=1;
+        cout<<"block placed!";}
+    if(go=="[k"||go=="[kk"||go=="[[k" )  {blocks[px2- 1][py2]=1;
+        cout<<"block placed!";}
+    if(go=="[kj"||go=="[jk"           )   {blocks[px2- 1][py2- 2]=1;
+        cout<<"block placed!";}
+    if(go=="[j"||go=="[jj"||go=="[[j" )  {blocks[px2][py2- 2]=1;
+        cout<<"block placed!";}
+    if(go=="[ji"||go=="[ij"           )   {blocks[px2+ 1][py2- 2]=1;
+        cout<<"block placed!";}
+    if(go=="[i"||go=="[ii"||go=="[[i" )  {blocks[px2+ 1][py2]=1;
+        cout<<"block placed!";}
+    if(go=="[il"||go=="[li"           )   {blocks[px2+ 1][py2+ 2]=1;
+        cout<<"block placed!";}
+    //--------------------(player2 place)--------------------//
+    //------------------------(break)------------------------//
+    if(go=="break"||go=="]"||go=="]]"){blocks[px][py]=0;
+        cout<<"block removed!";}
+    if(go=="]d"||go=="]dd"||go=="]]d")  {blocks[px][py+ 2]=0;
+        cout<<"block removed!";}
+    if(go=="]ds"||go=="]sd"          )   {blocks[px- 1][py+ 2]=0;
+        cout<<"block removed!";}
+    if(go=="]s"||go=="]ss"||go=="]]s")  {blocks[px- 1][py]=0;
+        cout<<"block removed!";}
+    if(go=="]sa"||go=="]as"          )   {blocks[px- 1][py- 2]=0;
+        cout<<"block removed!";}
+    if(go=="]a"||go=="]aa"||go=="]]a")  {blocks[px][py- 2]=0;
+        cout<<"block removed!";}
+    if(go=="]aw"||go=="]wa"          )   {blocks[px+ 1][py- 2]=0;
+        cout<<"block removed!";}
+    if(go=="]w"||go=="]ww"||go=="]]w")  {blocks[px+ 1][py]=0;
+        cout<<"block removed!";}
+    if(go=="]wd"||go=="]dw"          )   {blocks[px+ 1][py+ 2]=0;
+        cout<<"block removed!";}
+    //------------------------(break)------------------------//
+    //--------------------(player2 break)--------------------//
+    if(go=="break2"||go=="]2"||go=="]]2"){blocks[px2][py2]=0;
+        cout<<"block removed!";}
+    if(go=="]l"||go=="]ll"||go=="]]l")  {blocks[px2][py2+ 2]=0;
+        cout<<"block removed!";}
+    if(go=="]lk"||go=="]kl"          )   {blocks[px2- 1][py2+ 2]=0;
+        cout<<"block removed!";}
+    if(go=="]k"||go=="]kk"||go=="]]k")  {blocks[px2- 1][py2]=0;
+        cout<<"block removed!";}
+    if(go=="]kj"||go=="]jk"          )   {blocks[px2- 1][py2- 2]=0;
+        cout<<"block removed!";}
+    if(go=="]j"||go=="]jj"||go=="]]j")  {blocks[px2][py2- 2]=0;
+        cout<<"block removed!";}
+    if(go=="]ji"||go=="]ij"          )   {blocks[px2+ 1][py2- 2]=0;
+        cout<<"block removed!";}
+    if(go=="]i"||go=="]ii"||go=="]]i")  {blocks[px2+ 1][py2]=0;
+        cout<<"block removed!";}
+    if(go=="]il"||go=="]li"          )   {blocks[px2+ 1][py2+ 2]=0;
+        cout<<"block removed!";}
+    //--------------------(player2 break)--------------------//
+    
+    //    functions (bomb)
+    //p1 new bombz
+    if(go=="qw"){
+        cout<<"you threw a bomb above you!";
+        bombz[px+ 1][py]=1;
+        px--;
+    }
+    if(go=="qd"){
+        cout<<"you threw a bomb to your right!";
+        bombz[px][py+ 2]=2;
+        py=py- 2;
+    }
+    if(go=="qs"){
+        cout<<"you threw a bomb under you!";
+        bombz[px- 1][py]=3;
+        px++;
+    }
+    if(go=="qa"){
+        cout<<"you threw a bomb to your left!";
+        bombz[px2][py2- 2]=4;
+        py2=py2+ 2;
+    }
+    //p2 new bombz
+    if(go=="qi"){
+        cout<<"p2 threw a bomb above himself!";
+        bombz[px2+ 1][py2]=1;
+        px2--;
+    }
+    if(go=="ql"){
+        cout<<"p2 threw a bomb to his right!";
+        bombz[px2][py2+ 2]=2;
+        py2=py2- 2;
+    }
+    if(go=="qk"){
+        cout<<"p2 threw a bomb under himself!";
+        bombz[px2- 1][py2]=3;
+        px2++;
+    }
+    if(go=="qj"){
+        cout<<"p2 threw a bomb to his left!";
+        bombz[px2][py2- 2]=4;
+        py2=py2+ 2;
+    }
+    
+    // functions (other)
+    
+    if(go=="pause"||go=="p"||go=="pp"){pause=1;}
+    
+    if(go=="sans"){cout<<"you\'re going to have a bad time";}
+    
+    if(go=="creeper"){goto awwman;}
+    
+    // boundries p1
+    
+    if(px>x){px=x;
+        cout<<"you can't cross boundries";
+    }
+    if(px<1){px=1;
+        cout<<"you can't cross boundries";
+    }
+    if(py>y){
+        cout<<"you can't cross boundries";
+        if(y%2==0){py=y;}
+        else{py=y- 1;}
+    }
+    if(py<1){py=1;
+        cout<<"you can't cross boundries";
+    }
+    
+    // boundries p2
+    
+    if(px2>x){px2=x;
+        cout<<"you can't cross boundries";
+    }
+    if(px2<1){px2=1;
+        cout<<"you can't cross boundries";
+    }
+    if(py2>y){
+        cout<<"you can't cross boundries";
+        if(y%2==0){py2=y;}
+        else{py2=y- 1;}
+    }
+    if(py2<1){py2=1;
+        cout<<"you can't cross boundries";
+    }
+    
+    //frame updater
+    lvl++;
+    cout<<"         [frame: "<<lvl<<" ]";
+    goto nextframe;
+    
+    // death scenes
+    
+    deathbomb:
+    system("clear");
+    cout<<"\033[F";
+    cout<<"|---------------------------------------|"<<endl;
+    cout<<"|              game  over!              |"<<endl;
+    cout<<"|                                       |"<<endl;
+    cout<<"|    {you got exploded by your bomb}    |"<<endl;
+    cout<<"|---------------------------------------|";
+    return 0;
+    
+    awwman:
+    system("clear");
+    cout<<"\033[F";
+    cout<<"|---------------------------------------|"<<endl;
+    cout<<"|              game  over!              |"<<endl;
+    cout<<"|                                       |"<<endl;
+    cout<<"|              {aww man!}               |"<<endl;
+    cout<<"|---------------------------------------|";
+    return 0;
+    
+    exited:
+    system("clear");
+    cout<<"\033[F";
+    cout<<"|---------------------------------------|"<<endl;
+    cout<<"|              game  over!              |"<<endl;
+    cout<<"|                                       |"<<endl;
+    cout<<"|          {you left the game}          |"<<endl;
+    cout<<"|---------------------------------------|";
+    return 0;
+    
+    // other stuff
+    cout<<"if you see this contact the devoloper";
+}
+

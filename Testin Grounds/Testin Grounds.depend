@@ -1,0 +1,15 @@
+# depslib dependency file v1.0
+1589818674 source:d:\codes in c++\testin grounds\main.cpp
+	<iostream>
+	<stdlib.h>
+	<unistd.h>
+	<conio.h>
+	<stdio.h>
+	<cstdlib>
+	<windows.h>
+	<string>
+	<iomanip>
+	<complex>
+	<winuser.h>
+	<cmath>
+

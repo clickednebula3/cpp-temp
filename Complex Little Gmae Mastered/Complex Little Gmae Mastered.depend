@@ -1,0 +1,15 @@
+# depslib dependency file v1.0
+1585854741 source:d:\codes in c++\complex little gmae mastered\main.cpp
+	<iostream>
+	<unistd.h>
+	<stdlib.h>
+	<iomanip>
+	<cmath>
+
+1585854741 source:c:\users\clickednebula3\desktop\c++ codes\complex little gmae mastered\main.cpp
+	<iostream>
+	<unistd.h>
+	<stdlib.h>
+	<iomanip>
+	<cmath>
+

@@ -1,0 +1,22 @@
+# depslib dependency file v1.0
+1593640482 source:d:\codes in c++\new super complex game c++ edition\main.cpp
+	<iostream>
+	<unistd.h>
+	<stdlib.h>
+	<iomanip>
+	<conio.h>
+	<string>
+	<sstream>
+	<fstream>
+	<cmath>
+	<stdio.h>
+	<ctime>
+	<dos.h>
+	<time.h>
+	<winsock2.h>
+	<ws2tcpip.h>
+	<windows.h>
+	<mmsystem.h>
+
+1587662628 source:d:\codes in c++\new super complex game c++ edition\notifications.cpp
+

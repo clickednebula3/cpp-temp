@@ -1,0 +1,16 @@
+# depslib dependency file v1.0
+1593477928 source:d:\codes in c++\simpler game\main.cpp
+	<iostream>
+	<sys/types.h>
+	<iomanip>
+	<stdlib.h>
+	<unistd.h>
+	<sys/fcntl.h>
+	<cmath>
+	<sstream>
+	<conio.h>
+	<string.h>
+	<windows.h>
+	<shellapi.h>
+	<ws2tcpip.h>
+

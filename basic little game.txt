@@ -1,0 +1,144 @@
+#include <iostream>
+#include <stdlib.h>
+using namespace std;
+int main(){
+  long long x,y,ty,tx,px=1,py=1,bx,by,textx,texty;
+  string go,avatar,text;
+    //  settings
+  cout<<"enter x level: ";
+  cin>>x;
+  cout<<"enter y level: ";
+  cin>>y;
+  cout<<"what do you want to look like? (only one charecter): ";
+  cin>>avatar;
+  cout<<"where do you want to spawn? X=";
+  cin>>px;
+  cout<<"where do you want to spawn? Y=";
+  cin>>py;
+  ty=y;
+  tx=x;
+    //  gameplay
+  restart:
+  system("clear");
+      //  bomb explosion
+  if(px==bx&&py==by){
+    cout<<"|-----------------------|"<<endl;
+    cout<<"|       Game Over!      |"<<endl;
+    cout<<"|-----------------------|"<<endl;
+    return 0;
+  }
+      //  frame holder and entity locator
+  cout<<"|";
+  for(long long i=0;i<y;i++){
+    cout<<"-";
+  }
+  cout<<"|"<<endl;
+  while(x>0){
+    cout<<"|";
+    while(y>0){
+      if(px==x&&py==y){
+        cout<<avatar;
+        goto skip;
+      }
+      else if(bx==x&&by==y){
+        cout<<"0";
+        goto skip;
+      }
+      else if(textx==x&&texty==y){
+        cout<<text;
+        goto skip;
+      }
+      cout<<" ";
+      skip:
+      y--;
+    }
+    y=ty;
+    cout<<"|"<<endl;
+    x--;
+  }
+  cout<<"|";
+  x=tx;
+  for(long long i=0;i<ty;i++){
+    cout<<"-";
+  }
+    //  controls
+  cout<<"|"<<endl<<"up(w)|down(s)|left(a)|right(d)"<<endl<<"bomb(q)|text(e)|teleport(r)"<<endl<<endl<<"What should i do?  "<<endl<<"(click enter afterwards)"<<"\033[F"<<"What should i do?  ";
+  cin>>go;
+      //  functions
+      
+  if(go=="teleport"){
+    cout<<"Where do you want to go? X=";
+    cin>>px;
+    cout<<"where do you want to go? Y=";
+    cin>>py;
+  }if(go=="r"){
+    cout<<"Where do you want to go? X=";
+    cin>>px;
+    cout<<"where do you want to go? Y=";
+    cin>>py;
+  }
+  
+  if(go=="text"){
+    textx=px;
+    texty=py;
+    cout<<"what do you want to type here? ";
+    cin>>text;
+  }if(go=="e"){
+    textx=px;
+    texty=py;
+    cout<<"what do you want to type here? ";
+    cin>>text;
+  }
+  
+  if(go=="bomb"){
+    bx=px;
+    by=py;
+    px++;
+    bx--;
+  }if(go=="q"){
+    bx=px;
+    by=py;
+    px++;
+    bx--;
+  }
+  
+  if(go=="up"){
+    px++;
+  }if(go=="w"){
+    px++;
+  }
+  
+  if(go=="down"){
+    px--;
+  }if(go=="s"){
+    px--;
+  }
+  
+  if(go=="left"){
+    py++;
+  }if(go=="a"){
+    py++;
+  }
+  
+  if(go=="right"){
+    py--;
+  }if(go=="d"){
+    py--;
+  }
+  
+    //  boundries
+  if(px<1){
+    px=1;
+  }
+  if(px>tx){
+    px=tx;
+  }
+  if(py<1){
+    py=1;
+  }
+  if(py>ty){
+    py=ty;
+  }
+    //  back to gameplay next frame
+  goto restart;
+}
